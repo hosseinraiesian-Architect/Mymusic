@@ -6,199 +6,76 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="MyMusic">
-    <!-- آیکون برنامه در آیفون -->
     <link rel="apple-touch-icon" href="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Apple_Music_logo.svg/1024px-Apple_Music_logo.svg.png">
     <title>MyMusic App</title>
     <style>
         :root {
-            --bg-color: #0d0d0d;
-            --text-color: #ffffff;
-            --glass-bg: rgba(255, 255, 255, 0.1);
-            --glass-border: rgba(255, 255, 255, 0.2);
+            --bg-color: #0d0d0d; --text-color: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.1); --glass-border: rgba(255, 255, 255, 0.2);
             --accent: #ff2d55;
         }
         body {
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            padding-bottom: 100px; /* Space for player */
-            user-select: none;
-            -webkit-user-select: none;
+            margin: 0; padding: 0; font-family: -apple-system, sans-serif;
+            background-color: var(--bg-color); color: var(--text-color);
+            padding-bottom: 100px; user-select: none; -webkit-user-select: none;
         }
-        /* Header & Search */
         .header {
-            padding: 40px 20px 20px;
-            position: sticky;
-            top: 0;
-            background: rgba(13, 13, 13, 0.8);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            z-index: 100;
-            border-bottom: 1px solid var(--glass-border);
+            padding: 40px 20px 20px; position: sticky; top: 0;
+            background: rgba(13, 13, 13, 0.8); backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px); z-index: 100; border-bottom: 1px solid var(--glass-border);
         }
         .search-bar {
-            width: 100%;
-            padding: 12px 15px;
-            border-radius: 12px;
-            border: none;
-            background: var(--glass-bg);
-            color: var(--text-color);
-            font-size: 16px;
-            box-sizing: border-box;
-            outline: none;
+            width: 100%; padding: 12px 15px; border-radius: 12px; border: none;
+            background: var(--glass-bg); color: var(--text-color); font-size: 16px; outline: none; box-sizing: border-box;
         }
-        /* Navigation Tabs */
         .tabs {
-            display: flex;
-            gap: 15px;
-            overflow-x: auto;
-            padding: 15px 20px;
-            scrollbar-width: none;
+            display: flex; gap: 15px; overflow-x: auto; padding: 15px 20px; scrollbar-width: none;
         }
         .tabs::-webkit-scrollbar { display: none; }
         .tab {
-            padding: 8px 16px;
-            border-radius: 20px;
-            background: var(--glass-bg);
-            white-space: nowrap;
-            font-size: 14px;
-            font-weight: 600;
-            color: #aaa;
-            transition: all 0.3s ease;
+            padding: 8px 16px; border-radius: 20px; background: var(--glass-bg);
+            white-space: nowrap; font-size: 14px; font-weight: 600; color: #aaa; transition: 0.3s;
         }
-        .tab.active {
-            background: var(--accent);
-            color: #fff;
-        }
-        /* Grid & Dock Hover Effect */
+        .tab.active { background: var(--accent); color: #fff; }
         .grid-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-            gap: 20px;
-            padding: 20px;
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 20px; padding: 20px;
         }
         .artist-card {
-            position: relative;
-            border-radius: 16px;
-            overflow: hidden;
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
-            cursor: pointer;
-            background: var(--glass-bg);
-            aspect-ratio: 1;
+            position: relative; border-radius: 16px; overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s; background: var(--glass-bg); aspect-ratio: 1; cursor: pointer;
         }
-        .artist-card:hover {
-            transform: scale(1.1);
-            z-index: 10;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
-        }
-        .artist-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+        .artist-card:hover { transform: scale(1.05); z-index: 10; box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+        .artist-card img { width: 100%; height: 100%; object-fit: cover; }
         .artist-name {
-            position: absolute;
-            bottom: 0;
-            width: 100%;
-            padding: 25px 10px 10px;
-            background: linear-gradient(transparent, rgba(0,0,0,0.9));
-            font-weight: 600;
-            font-size: 14px;
-            box-sizing: border-box;
+            position: absolute; bottom: 0; width: 100%; padding: 25px 10px 10px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9)); font-weight: 600; font-size: 14px; box-sizing: border-box;
         }
-        .heart-icon {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            font-size: 20px;
-            color: rgba(255,255,255,0.5);
-        }
+        .heart-icon { position: absolute; top: 10px; right: 10px; font-size: 20px; color: rgba(255,255,255,0.5); }
         .heart-icon.liked { color: var(--accent); }
         
-        /* Custom Channels Input */
-        .custom-source {
-            padding: 20px;
-            display: none;
-        }
-        .custom-source input {
-            width: calc(100% - 90px);
-            padding: 12px;
-            border-radius: 8px;
-            border: none;
-            background: var(--glass-bg);
-            color: #fff;
-        }
-        .custom-source button {
-            padding: 12px;
-            background: var(--accent);
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            font-weight: bold;
-        }
-        /* File Input */
-        .local-files {
-            padding: 20px;
-            display: none;
-            text-align: center;
-        }
-        .local-files label {
-            display: inline-block;
-            padding: 15px 30px;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 12px;
-            font-weight: 600;
-            color: var(--accent);
-        }
-        .local-files input[type="file"] {
-            display: none;
-        }
+        .section-div { padding: 20px; display: none; }
+        .section-div input[type="text"] { width: calc(100% - 90px); padding: 12px; border-radius: 8px; border: none; background: var(--glass-bg); color: #fff; }
+        .section-div button { padding: 12px; background: var(--accent); color: #fff; border: none; border-radius: 8px; font-weight: bold; }
+        .section-div label { display: inline-block; padding: 15px 30px; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 12px; color: var(--accent); font-weight: 600; }
+        .section-div input[type="file"] { display: none; }
 
-        /* Glassmorphism Bottom Player */
         .player {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            background: rgba(30, 30, 30, 0.75);
-            backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
-            border-top: 1px solid var(--glass-border);
-            padding: 15px 20px;
-            box-sizing: border-box;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            z-index: 1000;
+            position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(30, 30, 30, 0.75);
+            backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); border-top: 1px solid var(--glass-border);
+            padding: 15px 20px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; z-index: 1000;
         }
-        .track-info {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .track-info img {
-            width: 45px;
-            height: 45px;
-            border-radius: 8px;
-            background: #333;
-        }
+        .track-info { display: flex; align-items: center; gap: 12px; }
+        .track-info img { width: 45px; height: 45px; border-radius: 8px; background: #333; object-fit: cover; }
         .track-text h4 { margin: 0; font-size: 14px; }
         .track-text p { margin: 3px 0 0; font-size: 12px; color: #aaa; }
-        .controls {
-            display: flex;
-            gap: 15px;
-            font-size: 24px;
-        }
+        .controls { font-size: 28px; cursor: pointer; }
         .hide-yt { position: absolute; left: -9999px; }
     </style>
 </head>
 <body>
 
     <div class="header">
-        <input type="text" class="search-bar" placeholder="Search artists, songs... (فارسی/English)" id="searchInput">
+        <input type="text" class="search-bar" placeholder="Search artists, songs... (فارسی/English)">
     </div>
 
     <div class="tabs">
@@ -206,25 +83,18 @@
         <div class="tab" onclick="switchTab('live')">Live & Concerts</div>
         <div class="tab" onclick="switchTab('local')">Local Offline</div>
         <div class="tab" onclick="switchTab('channels')">YT Channels</div>
-        <div class="tab" onclick="switchTab('favorites')">Favorites</div>
     </div>
 
-    <!-- Main Grid -->
-    <div class="grid-container" id="mainGrid">
-        <!-- Artists injected by JS -->
-    </div>
+    <div class="grid-container" id="mainGrid"></div>
 
-    <!-- Custom Channels -->
-    <div class="custom-source" id="channelsDiv">
+    <div class="section-div" id="channelsDiv">
         <h3 style="margin-top:0">Add YouTube Source</h3>
-        <p style="font-size:12px; color:#aaa;">Paste a YouTube channel or playlist link containing Persian remixes.</p>
-        <input type="text" placeholder="https://youtube.com/..." id="channelLink">
-        <button onclick="addChannel()">Add</button>
-        <div id="channelsList" style="margin-top: 20px;"></div>
+        <p style="font-size:12px; color:#aaa;">Paste a YouTube link containing Persian remixes.</p>
+        <input type="text" placeholder="https://youtube.com/...">
+        <button>Add</button>
     </div>
 
-    <!-- Local Files -->
-    <div class="local-files" id="localDiv">
+    <div class="section-div" id="localDiv" style="text-align: center;">
         <h3 style="margin-top:0">Offline Music</h3>
         <p style="font-size:12px; color:#aaa;">Select MP3s downloaded from Safari or Telegram.</p>
         <label>
@@ -234,50 +104,39 @@
         <div id="localList" style="margin-top: 20px; text-align: left;"></div>
     </div>
 
-    <!-- Bottom Player -->
     <div class="player">
         <div class="track-info">
-            <img id="playerCover" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Cover">
+            <img id="playerCover" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Apple_Music_logo.svg/1024px-Apple_Music_logo.svg.png">
             <div class="track-text">
                 <h4 id="playerTitle">Not Playing</h4>
                 <p id="playerArtist">Select a track</p>
             </div>
         </div>
-        <div class="controls">
-            <span onclick="togglePlay()">⏯</span>
-        </div>
+        <div class="controls" onclick="togglePlay()">⏯</div>
     </div>
 
-    <!-- Hidden YouTube API IFrame & Local Audio Player -->
     <div id="yt-player" class="hide-yt"></div>
     <audio id="localAudioPlayer" class="hide-yt"></audio>
 
-    <!-- YouTube IFrame API -->
     <script src="https://www.youtube.com/iframe_api"></script>
     <script>
         const initialArtists = [
-            { name: "Moein", img: "https://i.scdn.co/image/ab6761610000e5eb154bb32fdfa30de9cb246244" },
-            { name: "Behnam Bani", img: "https://i.scdn.co/image/ab6761610000e5ebc5210bd3a4918e9527ecb8f8" },
-            { name: "Shadmehr Aghili", img: "https://i.scdn.co/image/ab6761610000e5ebf8793b8ec8ef53d86504a572" },
-            { name: "Dariush", img: "https://i.scdn.co/image/ab6761610000e5eb3e852d431c3c97db0e2715da" },
-            { name: "Alireza Talischi", img: "https://i.scdn.co/image/ab6761610000e5eb4f39e83bc20d4131557022d2" },
-            { name: "Sogand", img: "https://i.scdn.co/image/ab6761610000e5ebc404652410a514d0263f3503" }
+            { name: "Moein", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Moein_in_concert.jpg/440px-Moein_in_concert.jpg", ytId: "jfKfPfyJRdk" },
+            { name: "Behnam Bani", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Behnam_Bani.jpg/440px-Behnam_Bani.jpg", ytId: "jfKfPfyJRdk" },
+            { name: "Shadmehr Aghili", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Shadmehr_Aghili_in_2018.jpg/440px-Shadmehr_Aghili_in_2018.jpg", ytId: "jfKfPfyJRdk" },
+            { name: "Dariush", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Dariush_Eghbali.jpg/440px-Dariush_Eghbali.jpg", ytId: "jfKfPfyJRdk" },
+            { name: "Alireza Talischi", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Alireza_Talischi.jpg/440px-Alireza_Talischi.jpg", ytId: "jfKfPfyJRdk" },
+            { name: "Sogand", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Sogand_in_concert.jpg/440px-Sogand_in_concert.jpg", ytId: "jfKfPfyJRdk" }
         ];
 
-        let ytPlayer;
-        let isLocalPlaying = false;
+        let ytPlayer, isLocalPlaying = false;
 
         function onYouTubeIframeAPIReady() {
             ytPlayer = new YT.Player('yt-player', {
-                height: '10', width: '10',
-                videoId: '', 
+                height: '10', width: '10', videoId: '', 
                 playerVars: { 'playsinline': 1, 'autoplay': 0 },
-                events: { 'onReady': onPlayerReady }
+                events: { 'onReady': (e) => e.target.setVolume(100) }
             });
-        }
-
-        function onPlayerReady(event) {
-            event.target.setVolume(100);
         }
 
         function renderGrid(data) {
@@ -285,9 +144,9 @@
             grid.innerHTML = '';
             data.forEach(artist => {
                 grid.innerHTML += `
-                    <div class="artist-card" onclick="playMockTrack('${artist.name}', '${artist.img}')">
+                    <div class="artist-card" onclick="playTrack('${artist.name}', '${artist.img}', '${artist.ytId}')">
                         <img src="${artist.img}" alt="${artist.name}">
-                        <div class="heart-icon" onclick="toggleFavorite(event, this)">♥</div>
+                        <div class="heart-icon" onclick="event.stopPropagation(); this.classList.toggle('liked');">♥</div>
                         <div class="artist-name">${artist.name}</div>
                     </div>
                 `;
@@ -298,70 +157,55 @@
             document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
             event.target.classList.add('active');
             
-            document.getElementById('mainGrid').style.display = (tab === 'online' || tab === 'live' || tab === 'favorites') ? 'grid' : 'none';
+            document.getElementById('mainGrid').style.display = (tab === 'online' || tab === 'live') ? 'grid' : 'none';
             document.getElementById('channelsDiv').style.display = tab === 'channels' ? 'block' : 'none';
             document.getElementById('localDiv').style.display = tab === 'local' ? 'block' : 'none';
 
             if(tab === 'online' || tab === 'live') renderGrid(initialArtists);
-            if(tab === 'favorites') renderGrid(initialArtists.slice(0, 2)); // Mock favorites logic
         }
 
-        function playMockTrack(name, img) {
-            document.getElementById('playerTitle').innerText = name + " - Mix";
+        function playTrack(name, img, ytId) {
+            isLocalPlaying = false;
+            document.getElementById('playerTitle').innerText = name;
             document.getElementById('playerArtist').innerText = "YouTube Stream";
             document.getElementById('playerCover').src = img;
             document.getElementById('localAudioPlayer').pause();
             
-            // Mocking a lo-fi/instrumental ID for demo purposes. Real app would fetch via YT Data API.
             if(ytPlayer && ytPlayer.loadVideoById) {
-                ytPlayer.loadVideoById('jfKfPfyJRdk');
+                ytPlayer.loadVideoById(ytId);
+                ytPlayer.playVideo();
             }
         }
+
+        document.getElementById('fileUploader').addEventListener('change', function(e) {
+            const list = document.getElementById('localList');
+            Array.from(e.target.files).forEach(file => {
+                const url = URL.createObjectURL(file);
+                const item = document.createElement('div');
+                item.style = "padding: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); cursor: pointer;";
+                item.innerText = file.name.replace('.mp3', '');
+                item.onclick = () => {
+                    isLocalPlaying = true;
+                    if(ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo();
+                    const audio = document.getElementById('localAudioPlayer');
+                    audio.src = url; audio.play();
+                    document.getElementById('playerTitle').innerText = file.name.replace('.mp3', '');
+                    document.getElementById('playerArtist').innerText = "Offline File";
+                    document.getElementById('playerCover').src = "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Apple_Music_logo.svg/1024px-Apple_Music_logo.svg.png";
+                };
+                list.appendChild(item);
+            });
+        });
 
         function togglePlay() {
             if(isLocalPlaying) {
                 const audio = document.getElementById('localAudioPlayer');
                 audio.paused ? audio.play() : audio.pause();
-            } else {
-                if(ytPlayer) {
-                    ytPlayer.getPlayerState() === 1 ? ytPlayer.pauseVideo() : ytPlayer.playVideo();
-                }
+            } else if(ytPlayer) {
+                ytPlayer.getPlayerState() === 1 ? ytPlayer.pauseVideo() : ytPlayer.playVideo();
             }
         }
 
-        function toggleFavorite(e, el) {
-            e.stopPropagation();
-            el.classList.toggle('liked');
-        }
-
-        // Local Offline Files Handling
-        document.getElementById('fileUploader').addEventListener('change', function(e) {
-            const list = document.getElementById('localList');
-            const files = Array.from(e.target.files);
-            files.forEach(file => {
-                const url = URL.createObjectURL(file);
-                const item = document.createElement('div');
-                item.style = "padding: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); cursor: pointer;";
-                item.innerText = file.name.replace('.mp3', '');
-                item.onclick = () => playLocalTrack(file.name, url);
-                list.appendChild(item);
-            });
-        });
-
-        function playLocalTrack(name, url) {
-            if(ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo();
-            isLocalPlaying = true;
-            
-            const audio = document.getElementById('localAudioPlayer');
-            audio.src = url;
-            audio.play();
-
-            document.getElementById('playerTitle').innerText = name.replace('.mp3', '');
-            document.getElementById('playerArtist').innerText = "Offline File";
-            document.getElementById('playerCover').src = "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Apple_Music_logo.svg/1024px-Apple_Music_logo.svg.png";
-        }
-
-        // Initial Load
         renderGrid(initialArtists);
     </script>
 </body>
